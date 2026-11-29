@@ -31,11 +31,13 @@ Repo: https://github.com/Mcybernet/anggun-septiani-portfolio
 
 AOS tersimpan lokal di `vendor/`, jadi animasi reveal tetap jalan tanpa internet. Google Fonts dimuat dari CDN; jika gagal, font sistem dipakai. Jika `prefers-reduced-motion` aktif, animasi dimatikan dan seluruh konten langsung tampil.
 
+Tombol mata di header mengganti **mode terang/gelap**. Pilihan disimpan di `localStorage` (`anggun-theme`); kalau belum pernah memilih, sistem `prefers-color-scheme` yang dipakai. Tema diterapkan lewat script kecil di `<head>` supaya tidak ada kilat putih saat load.
+
 ## Berkas
 
 - `index.html` — struktur: Home, Operational Focus, About, Skills, Experience, Selected Works, Tools, CV, Contact, Footer, serta dialog CV dan dialog proyek. Blok Education & Certifications sengaja dikomentari sementara.
 - `styles.css` — token warna, tipografi, layout responsif, dan animasi CSS
-- `script.js` — AOS, menu mobile, nav aktif, form email, count-up, dialog proyek, back-to-top, dan tahun footer
+- `script.js` — AOS, theme toggle, menu mobile, nav aktif, form email, count-up, dialog proyek, back-to-top, dan tahun footer
 - `rules.md` — panduan desain dan struktur yang dipakai
 - `vendor/aos.css`, `vendor/aos.js` — pustaka AOS lokal (tanpa CDN)
 - `assets/cv-anggun-septiani.pdf` — salinan CV asli yang ditampilkan di web
@@ -46,7 +48,7 @@ Aset lama scene 3D dollar (`vendor/three.min.js`, `assets/dollar-textures.js`, `
 
 ## Struktur sesuai rules.md
 
-- **Navigation**: sticky, brand `AS`, tautan Home/About/Skills/Experience/Portfolio/Contact, active indicator, tombol Unduh CV, menu mobile.
+- **Navigation**: sticky, brand `AS`, tautan Home/About/Skills/Experience/Portfolio/Contact, active indicator, tombol Unduh CV, theme toggle, dan menu mobile yang **membuka dengan animasi** (slide + fade, tautan masuk bergantian) — bukan langsung muncul.
 - **Hero**: headline rules, CTA Explore My Portfolio + Download CV, availability indicator, lokasi, dan spreadsheet animasi.
 - **Animated Excel workspace**: tiga sheet ilustratif (Jurnal, Arus Kas, Berkas) berganti otomatis tiap 5,2 detik dengan transisi geser + baris yang mengetik ulang, formula aktif (Sheet 1 `=SUM(E2:E8)`, total `5.990.000`), chart + Monthly overview, KPI count-up, dan toast "Financial Report Updated Successfully". Tab bisa diklik untuk ganti manual dan timer di-reset. Semua angka diberi label **data ilustratif**.
 - **Workflow**: lima tahap aktif berurutan dengan indikator verifikasi dan "Process Completed".
@@ -83,7 +85,7 @@ Angka pada spreadsheet, KPI, dan kartu proyek adalah **dummy ilustratif**, bukan
 ## Yang bisa disesuaikan
 
 1. Foto profil: ganti file `assets/profile-anggun.jpg`.
-2. Warna dan font: ubah token di bagian `:root` pada `styles.css`.
+2. Warna dan font: ubah token di bagian `:root` pada `styles.css`; untuk mode gelap, ubah blok `[data-theme="dark"]`.
 3. Email tujuan form: `mailto:sptianianggun@gmail.com` di `script.js` dan tautan di `index.html`.
 4. Data proyek: ubah objek `projects` di awal `script.js`.
 5. Isi sheet Excel: ubah array `excelSheets` di `script.js` (header, baris, total, formula, dan tinggi chart per sheet).

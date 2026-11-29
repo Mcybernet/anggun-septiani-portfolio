@@ -90,6 +90,35 @@ const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 1
 onScroll();
 window.addEventListener('scroll', onScroll, { passive: true });
 
+/* ---------- Theme toggle ---------- */
+/* Tema dipilih lebih awal di <head>; di sini hanya sinkronisasi label + tombol. */
+const themeToggle = document.getElementById('theme-toggle');
+const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+const darkSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+const applyTheme = (theme, persist) => {
+  document.documentElement.dataset.theme = theme;
+  themeColorMeta?.setAttribute('content', theme === 'dark' ? '#0C1826' : '#F5F9FD');
+  themeToggle?.setAttribute('aria-pressed', String(theme === 'dark'));
+  themeToggle?.setAttribute('aria-label', theme === 'dark' ? 'Aktifkan mode terang' : 'Aktifkan mode gelap');
+  if (persist) {
+    try { localStorage.setItem('anggun-theme', theme); } catch (error) { /* file:// bisa memblokir storage */ }
+  }
+};
+
+applyTheme(document.documentElement.dataset.theme || 'light', false);
+
+themeToggle?.addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  applyTheme(next, true);
+});
+
+darkSchemeQuery.addEventListener?.('change', (event) => {
+  let saved = null;
+  try { saved = localStorage.getItem('anggun-theme'); } catch (error) { /* diabaikan */ }
+  if (!saved) applyTheme(event.matches ? 'dark' : 'light', false);
+});
+
 /* ---------- Mobile menu ---------- */
 const nav = document.getElementById('site-nav');
 const menuToggle = document.querySelector('.menu-toggle');

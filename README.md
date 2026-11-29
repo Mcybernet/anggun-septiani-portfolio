@@ -23,11 +23,11 @@ Repo ini siap di-deploy statis:
 2. Di GitHub: **Settings → Pages → Build and deployment → Deploy from a branch**.
 3. Pilih branch `main` dan folder `/ (root)`, lalu Save.
 
-Tidak ada perintah build. Link demo bisa ditambahkan di sini setelah live:
+Tidak ada perintah build. Link demo (live):
 
-```text
-https://<username>.github.io/<nama-repo>/
-```
+**https://mcybernet.github.io/anggun-septiani-portfolio/**
+
+Repo: https://github.com/Mcybernet/anggun-septiani-portfolio
 
 AOS tersimpan lokal di `vendor/`, jadi animasi reveal tetap jalan tanpa internet. Google Fonts dimuat dari CDN; jika gagal, font sistem dipakai. Jika `prefers-reduced-motion` aktif, animasi dimatikan dan seluruh konten langsung tampil.
 

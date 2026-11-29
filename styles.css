@@ -673,6 +673,7 @@ body.no-scroll { overflow: hidden; }
 }
 .tool-card:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 14px 30px rgba(20, 43, 69, .08); }
 .tool-icon { display: grid; place-items: center; width: 60px; height: 60px; background: var(--navy); color: var(--surface); font-size: .92rem; line-height: 1; }
+.tool-icon-lg { font-size: 1.5rem; }
 .tool-card h3 { font-family: var(--display); font-size: 1rem; margin-bottom: 5px; }
 .tool-card p { color: var(--ink-soft); font-size: .82rem; margin-bottom: 0; }
 .tool-source { position: absolute; right: 14px; top: 14px; color: var(--muted); font-size: .52rem; }

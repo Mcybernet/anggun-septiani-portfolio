@@ -399,6 +399,16 @@ section[id] { scroll-margin-top: 86px; }
 
 .cv-stage { position: relative; display: grid; justify-items: center; padding: 58px 20px 10px; }
 .cv-sheet {
+  /* Kertas ilustratif ini sengaja tetap putih, tidak ikut theme gelap. */
+  --surface: #FFFFFF;
+  --paper: #F5F9FD;
+  --ink: #182230;
+  --ink-soft: #475467;
+  --muted: #667085;
+  --line: #E2EAF2;
+  --line-strong: #CFDCE8;
+  --navy: #142B45;
+  --accent: #1F78B4;
   position: absolute; top: 26px; left: 50%; width: min(340px, 74%); aspect-ratio: 1 / 1.414;
   padding: 13px 14px; overflow: hidden; pointer-events: none;
   background: var(--surface); border: 1px solid var(--line-strong);

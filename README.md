@@ -52,7 +52,7 @@ Aset lama scene 3D dollar (`vendor/three.min.js`, `assets/dollar-textures.js`, `
 - **Hero**: headline rules, CTA Explore My Portfolio + Download CV, availability indicator, lokasi, dan spreadsheet animasi.
 - **Animated Excel workspace**: tiga sheet ilustratif (Jurnal, Arus Kas, Berkas) berganti otomatis tiap 5,2 detik dengan transisi geser + baris yang mengetik ulang, formula aktif (Sheet 1 `=SUM(E2:E8)`, total `5.990.000`), chart + Monthly overview, KPI count-up, dan toast "Financial Report Updated Successfully". Tab bisa diklik untuk ganti manual dan timer di-reset. Semua angka diberi label **data ilustratif**.
 - **Workflow**: lima tahap aktif berurutan dengan indikator verifikasi dan "Process Completed".
-- **Trust strip**: enam nama institusi dari CV (RS Siloam Sriwijaya, Pemprov Sumsel, PLN, Pertamina, AdMedika, Prudential) tampil sebagai **wordmark teks + monogram netral**, bukan logo resmi yang diunduh. Aman untuk `file://`, tidak mengklaim dukungan/endorsement, dan label kecilnya menjelaskan bahwa itu sekadar nama dari CV.
+- **Trust strip**: enam institusi dari CV (RS Siloam Sriwijaya, Pemprov Sumsel, PLN, Pertamina, AdMedika, Prudential) kini tampil sebagai **gambar logo** yang disimpan lokal di `assets/logos/`. Logo dirender monokrom agar rapi di light/dark mode; hover mengembalikan warna aslinya. Label kecilnya menyatakan bahwa ini bukan dukungan/afiliasi. Sumber dan status lisensi ada di bagian **Sumber logo trust** di bawah.
 - **Operational Focus**: menggantikan scene 3D dollar. Berisi kartu alur kerja DMS → berkas klaim → arsip, semua dari CV, tanpa data rahasia.
 - **About Me**: foto asli dari CV dengan *fancy border-radius* asimetris (`30% 46% 38% 22% / 36% 28% 42% 34%`, sudut-sudut berbeda) + tiga blok (Professional Focus, Working Principles, Career Interest).
 - **Skills & Expertise**: 6 hard skills dan 8 soft skills dari CV, tanpa percentage atau level buatan.
@@ -82,6 +82,21 @@ Aset lama scene 3D dollar (`vendor/three.min.js`, `assets/dollar-textures.js`, `
 - Mitra asuransi: PLN, Pertamina, AdMedika, Prudential
 
 Angka pada spreadsheet, KPI, dan kartu proyek adalah **dummy ilustratif**, bukan hasil keuangan perusahaan nyata. Tidak ada perusahaan, tanggal, sertifikasi, atau tool yang direkayasa.
+
+## Sumber logo trust
+
+Semua logo disalin ke `assets/logos/` supaya halaman tetap berjalan lewat `file://` tanpa hotlink. Sumbernya:
+
+| File | Sumber | Status |
+| --- | --- | --- |
+| `siloam.svg` | [Wikimedia Commons — Siloam Hospitals.svg](https://commons.wikimedia.org/wiki/File:Siloam_Hospitals.svg) | Public domain (PD-textlogo); merek milik PT Siloam International Hospitals Tbk. |
+| `pln.svg` | [Wikimedia Commons — Logo PLN.svg](https://commons.wikimedia.org/wiki/File:Logo_PLN.svg) | Public domain (PD-textlogo); merek milik PLN. |
+| `pertamina.svg` | [Wikimedia Commons — Pertamina Logo.svg](https://commons.wikimedia.org/wiki/File:Pertamina_Logo.svg) | Public domain (PD-textlogo); merek milik Pertamina. |
+| `prudential.svg` | Situs resmi Prudential Indonesia, `content/dam/prudential-aem-common/header/Prudential-Logo.svg` | Aset header resmi; merek milik Prudential. |
+| `admedika.png` | Situs resmi AdMedika, `storage/admedika/lib/setting/2026/05/admedika-main-logo-full-color0-1779164230.png` | Aset header/footer resmi; merek milik AdMedika. |
+| `pemprov-sumsel.png` | Situs resmi Pemprov Sumsel, `uploads/site_icon_1785203304.png` | Ikon situs resmi; merek milik Pemprov Sumatera Selatan. |
+
+Logo dipakai **hanya untuk identifikasi institusi yang disebut di CV**, bukan untuk menyatakan dukungan, sponsor, atau afiliasi. Hak merek tetap berada di pemilik masing-masing.
 
 ## Yang bisa disesuaikan
 

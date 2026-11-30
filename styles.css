@@ -330,14 +330,30 @@ section[id] { scroll-margin-top: 86px; }
   transition: color .2s ease;
 }
 .trust-logo {
+  --logo-h: 40px;
+  --logo-pad-y: 8px;
+  --logo-pad-x: 10px;
+  --logo-ratio: 4;
   display: grid; place-items: center; flex: 0 0 auto;
-  width: 112px; height: 40px; padding: 8px 10px; overflow: hidden;
+  height: var(--logo-h);
+  width: calc(
+    (var(--logo-h) - var(--logo-pad-y) - var(--logo-pad-y) - 2px) * var(--logo-ratio)
+    + var(--logo-pad-x) + var(--logo-pad-x) + 2px
+  );
+  max-width: 160px;
+  padding: var(--logo-pad-y) var(--logo-pad-x); overflow: hidden;
   border: 1px solid var(--line-strong);
   background-color: var(--surface);
   background-image: radial-gradient(rgba(31, 120, 180, .09) .6px, transparent .6px);
   background-size: 7px 7px;
   transition: border-color .2s ease, background-color .2s ease;
 }
+.trust-logo--siloam { --logo-ratio: 4; }
+.trust-logo--pemprov { --logo-ratio: 1; }
+.trust-logo--pln { --logo-ratio: 2.79; }
+.trust-logo--pertamina { --logo-ratio: 4.3; }
+.trust-logo--admedika { --logo-ratio: 1.2; }
+.trust-logo--prudential { --logo-ratio: 5.71; }
 .trust-logo img {
   width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: contain;
   filter: grayscale(1) contrast(1.12); opacity: .9;
@@ -829,7 +845,7 @@ body.no-scroll { overflow: hidden; }
   .section-head { grid-template-columns: 140px 1fr; }
   .workflow-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 26px; }
   .trust-label { margin-bottom: 14px; }
-  .trust-logo { width: 104px; height: 38px; }
+  .trust-logo { --logo-h: 38px; }
   .about-grid { grid-template-columns: .8fr 1.2fr; gap: 40px; }
   .focus-grid { grid-template-columns: 1fr; }
   .timeline-item { grid-template-columns: 150px 1fr; }
@@ -886,7 +902,7 @@ body.no-scroll { overflow: hidden; }
 
   .trust { padding: 18px 0; }
   .trust-label { margin-bottom: 12px; }
-  .trust-logo { width: 96px; height: 36px; padding: 7px 9px; }
+  .trust-logo { --logo-h: 36px; --logo-pad-y: 7px; --logo-pad-x: 9px; }
   .trust-name { font-size: .86rem; }
 
   .section-head { grid-template-columns: 1fr; gap: 12px; }
@@ -928,7 +944,7 @@ body.no-scroll { overflow: hidden; }
   .excel-kpis div { font-size: .52rem; }
   .excel-toast { font-size: .48rem; }
   .workflow-steps { grid-template-columns: 1fr 1fr; }
-  .trust-logo { width: 84px; height: 34px; padding: 6px 7px; }
+  .trust-logo { --logo-h: 34px; --logo-pad-y: 6px; --logo-pad-x: 7px; }
   .trust-name { font-size: .8rem; }
   .tools-grid { grid-template-columns: 1fr; }
   .project-thumb { height: 130px; }

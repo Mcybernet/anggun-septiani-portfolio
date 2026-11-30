@@ -6,6 +6,7 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
 /* Sample/dummy only — no confidential company or client information. */
 const projects = {
   'financial-report': {
+    code: 'FIN / 01',
     category: 'Financial Report',
     title: 'Laporan Keuangan Ringkas',
     summary: 'Contoh penyusunan laporan keuangan dengan data dummy untuk menunjukkan kerapian format, ringkasan, dan penyajian angka.',
@@ -21,6 +22,7 @@ const projects = {
     ]
   },
   'excel-data': {
+    code: 'DATA / 02',
     category: 'Excel Data Management',
     title: 'Rekap & Validasi Data',
     summary: 'Simulasi alur input data, pengecekan kelengkapan isian, dan rekap spreadsheet memakai angka ilustratif.',
@@ -36,6 +38,7 @@ const projects = {
     ]
   },
   'admin-docs': {
+    code: 'DOC / 03',
     category: 'Administrative Documentation',
     title: 'Arsip Dokumen Administrasi',
     summary: 'Contoh pengelolaan berkas administrasi: penyiapan surat, pengecekan lampiran, dan penataan arsip.',
@@ -51,6 +54,7 @@ const projects = {
     ]
   },
   claims: {
+    code: 'CLM / 04',
     category: 'Insurance Claims Administration',
     title: 'Kelengkapan Berkas Klaim',
     summary: 'Simulasi penyiapan dan pemeriksaan berkas klaim asuransi dengan data contoh, tanpa menyebut data pasien atau klien nyata.',
@@ -385,6 +389,7 @@ document.querySelectorAll('.project-open').forEach((button) => {
   button.addEventListener('click', () => {
     const project = projects[button.dataset.project];
     if (!project) return;
+    document.getElementById('project-dialog-code').textContent = project.code;
     document.getElementById('project-dialog-category').textContent = project.category;
     document.getElementById('project-dialog-title').textContent = project.title;
     document.getElementById('project-dialog-summary').textContent = project.summary;

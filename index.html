@@ -682,26 +682,35 @@
   <button class="back-to-top" id="back-to-top" type="button" aria-label="Kembali ke atas">↑</button>
 
   <dialog class="project-dialog" id="project-dialog" aria-labelledby="project-dialog-title">
-    <div class="project-dialog-bar">
-      <div>
-        <p class="mono" id="project-dialog-category">Project</p>
-        <h2 id="project-dialog-title">Project title</h2>
-      </div>
-      <button class="project-close" type="button" aria-label="Tutup detail proyek">✕</button>
+    <div class="project-dialog-rail" aria-hidden="true">
+      <span class="mono" id="project-dialog-code">FIN / 01</span>
+      <span class="project-rail-line"></span>
+      <span class="mono project-rail-label">catatan kerja</span>
     </div>
-    <div class="project-dialog-body">
-      <p id="project-dialog-summary"></p>
-      <div class="project-dialog-grid">
-        <div>
-          <h3 class="mono">Yang saya latih</h3>
-          <ul id="project-dialog-points"></ul>
-        </div>
-        <div>
-          <h3 class="mono">Contoh data ilustratif</h3>
-          <dl id="project-dialog-meta"></dl>
-          <p class="dialog-note mono">Bukan data perusahaan, klien, atau informasi rahasia.</p>
+    <div class="project-dialog-main">
+      <header class="project-dialog-head">
+        <p class="project-dialog-eyebrow mono"><span id="project-dialog-category">Project</span><span aria-hidden="true">·</span>ilustrasi</p>
+        <h2 id="project-dialog-title">Project title</h2>
+        <button class="project-close mono" type="button" aria-label="Tutup detail proyek">Tutup <span aria-hidden="true">✕</span></button>
+      </header>
+      <div class="project-dialog-body">
+        <p class="project-dialog-lead" id="project-dialog-summary"></p>
+        <div class="project-dialog-grid">
+          <section class="project-dialog-section">
+            <h3 class="mono"><span>01</span> Alur pengerjaan</h3>
+            <ol id="project-dialog-points"></ol>
+          </section>
+          <section class="project-dialog-section">
+            <h3 class="mono"><span>02</span> Rincian contoh</h3>
+            <dl id="project-dialog-meta"></dl>
+            <p class="dialog-note mono">Data contoh — bukan milik klien atau perusahaan.</p>
+          </section>
         </div>
       </div>
+      <footer class="project-dialog-foot mono">
+        <span>Anggun Septiani · Portofolio</span>
+        <span>Arsip contoh</span>
+      </footer>
     </div>
   </dialog>
 

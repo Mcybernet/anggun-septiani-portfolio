@@ -639,30 +639,89 @@ body.no-scroll { overflow: hidden; }
 }
 .project-open:hover { color: var(--navy); border-color: var(--navy); }
 
-/* ---------- Project dialog ---------- */
+/* ---------- Project dialog / catatan kerja ---------- */
 .project-dialog {
-  width: min(760px, calc(100% - 40px)); max-width: none;
-  max-height: min(86vh, 760px); padding: 0; overflow: auto;
+  width: min(820px, calc(100% - 40px)); max-width: none;
+  max-height: min(88vh, 800px); padding: 0; overflow: auto;
   border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink);
   box-shadow: 0 30px 80px rgba(8, 18, 29, .35);
 }
-.project-dialog::backdrop { background: rgba(8, 18, 29, .78); backdrop-filter: blur(4px); }
-.project-dialog-bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px 22px; border-bottom: 1px solid var(--line); }
-.project-dialog-bar .mono { color: var(--accent); font-size: .6rem; }
-.project-dialog-bar h2 { font-family: var(--display); font-size: 1.35rem; margin: 2px 0 0; }
-.project-close { width: 38px; height: 38px; border: 1px solid var(--line-strong); background: transparent; cursor: pointer; }
-.project-close:hover { background: var(--navy); color: var(--surface); }
-.project-dialog-body { padding: 22px; }
-.project-dialog-body > p { max-width: 62ch; color: var(--ink-soft); }
-.project-dialog-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); }
-.project-dialog-grid h3 { font-size: .72rem; color: var(--accent); letter-spacing: .08em; }
-.project-dialog-grid ul { display: grid; gap: 9px; }
-.project-dialog-grid li { position: relative; padding-left: 18px; font-size: .86rem; color: var(--ink-soft); }
-.project-dialog-grid li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
-.project-dialog-grid dl div { display: grid; grid-template-columns: 105px 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: .82rem; }
-.project-dialog-grid dt { color: var(--muted); font-family: var(--mono); font-size: .64rem; }
-.project-dialog-grid dd { margin: 0; color: var(--navy); }
-.dialog-note { margin: 12px 0 0; color: var(--muted); font-size: .56rem; text-transform: none; letter-spacing: .04em; }
+.project-dialog[open] { display: flex; animation: dialogIn .34s cubic-bezier(.22, .8, .25, 1) both; }
+.project-dialog::backdrop { background: rgba(8, 18, 29, .78); backdrop-filter: blur(4px); animation: backdropIn .3s ease both; }
+@keyframes dialogIn {
+  from { opacity: 0; transform: translateY(18px) scale(.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes backdropIn { from { opacity: 0; } to { opacity: 1; } }
+
+.project-dialog-rail {
+  flex: 0 0 54px; display: flex; flex-direction: column; align-items: center; gap: 18px;
+  padding: 26px 0; background: var(--dark); color: var(--on-dark-accent);
+}
+.project-dialog-rail .mono { writing-mode: vertical-rl; font-size: .58rem; letter-spacing: .14em; }
+.project-rail-line { flex: 1; width: 1px; background: var(--dark-line); }
+.project-rail-label { opacity: .7; }
+.project-dialog-main { flex: 1; min-width: 0; }
+
+.project-dialog-head { position: relative; padding: 26px 34px 22px; border-bottom: 1px solid var(--line); }
+.project-dialog-eyebrow { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; color: var(--accent); font-size: .58rem; }
+.project-dialog-eyebrow span + span { opacity: .5; }
+.project-dialog-head h2 {
+  font-family: var(--display); font-size: clamp(1.6rem, 3vw, 2.25rem);
+  line-height: 1.1; letter-spacing: -.03em; margin: 0; padding-right: 110px;
+}
+.project-close {
+  position: absolute; right: 24px; top: 24px;
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 9px 12px; border: 1px solid var(--line-strong); background: transparent;
+  color: var(--muted); font-size: .55rem; cursor: pointer;
+  transition: color .2s ease, background .2s ease, border-color .2s ease;
+}
+.project-close span { font-size: .8rem; line-height: 1; }
+.project-close:hover { color: var(--surface); background: var(--navy); border-color: var(--navy); }
+
+.project-dialog-body { padding: 26px 34px 30px; }
+.project-dialog-lead {
+  max-width: 58ch; margin: 0; padding-left: 18px; border-left: 2px solid var(--accent);
+  font-family: var(--display); font-size: 1.02rem; line-height: 1.65; color: var(--ink);
+}
+.project-dialog-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 30px; }
+.project-dialog-section h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; font-size: .6rem; color: var(--ink-soft); }
+.project-dialog-section h3 span { color: var(--accent); }
+.project-dialog-section h3::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.project-dialog-section ol { counter-reset: step; display: grid; gap: 14px; list-style: none; padding: 0; margin: 0; }
+.project-dialog-section li {
+  counter-increment: step; position: relative; padding-left: 34px;
+  font-size: .88rem; line-height: 1.55; color: var(--ink-soft);
+}
+.project-dialog-section li::before {
+  content: "0" counter(step); position: absolute; left: 0; top: .15em;
+  font-family: var(--mono); font-size: .62rem; color: var(--accent);
+}
+.project-dialog-section dl { margin: 0; border-top: 1px solid var(--line); }
+.project-dialog-section dl div { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: .84rem; }
+.project-dialog-section dt { color: var(--muted); font-family: var(--mono); font-size: .58rem; letter-spacing: .06em; text-transform: uppercase; }
+.project-dialog-section dd { margin: 0; color: var(--navy); font-weight: 500; }
+.dialog-note { margin: 14px 0 0; color: var(--muted); font-size: .56rem; text-transform: none; letter-spacing: .04em; }
+.project-dialog-foot {
+  display: flex; justify-content: space-between; gap: 16px;
+  padding: 14px 34px; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: .52rem;
+}
+
+@media (max-width: 760px) {
+  .project-dialog { width: min(820px, calc(100% - 24px)); max-height: 90vh; }
+  .project-dialog[open] { flex-direction: column; }
+  .project-dialog-rail { flex: none; flex-direction: row; justify-content: space-between; padding: 10px 20px; }
+  .project-dialog-rail .mono { writing-mode: horizontal-tb; font-size: .52rem; }
+  .project-rail-line { flex: 1; height: 1px; width: auto; }
+  .project-dialog-head { padding: 20px 20px 18px; }
+  .project-dialog-head h2 { padding-right: 0; font-size: 1.55rem; }
+  .project-close { position: static; margin-top: 14px; }
+  .project-dialog-body { padding: 22px 20px 26px; }
+  .project-dialog-grid { grid-template-columns: 1fr; gap: 26px; }
+  .project-dialog-foot { padding: 12px 20px; }
+}
 
 /* ---------- Tools ---------- */
 .tools-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 52px; }

@@ -626,9 +626,6 @@ body.no-scroll { overflow: hidden; }
   padding: 20px 0 28px; border-top: 1px solid var(--dark-line);
 }
 .footer-bottom .mono { margin: 0; font-size: .58rem; }
-.footer-note { color: var(--on-dark-dim); }
-.footer-back { margin-left: auto; color: var(--on-dark); transition: color .2s ease; }
-.footer-back:hover { color: var(--on-dark-accent); }
 
 /* ---------- About: information blocks ---------- */
 .portrait-caption { margin-top: 12px; color: var(--muted); font-size: .58rem; text-align: center; }
@@ -933,7 +930,6 @@ body.no-scroll { overflow: hidden; }
   .footer-top { grid-template-columns: 1fr; gap: 36px; padding: 48px 0 36px; }
   .footer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
   .footer-bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
-  .footer-back { margin-left: 0; padding-top: 6px; }
   .back-to-top { right: 14px; bottom: 14px; width: 38px; height: 38px; }
 }
 

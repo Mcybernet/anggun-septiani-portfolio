@@ -61,7 +61,7 @@ Aset lama scene 3D dollar (`vendor/three.min.js`, `assets/dollar-textures.js`, `
 - **Tools I Work With**: hanya alur kerja yang bisa dibuktikan dari CV atau simulasi di halaman; tidak ada klaim tools/sertifikasi palsu.
 - **CV**: pratinjau PDF mengambang di atas dua lembar berkas ilustratif. Lembar belakang berisi "Laporan Arus Kas" dengan KPI ringkas, tabel 7 baris (Masuk/Keluar), total, dan mini chart; lembar tengah berisi formulir "Daftar Berkas" dengan 8 baris checklist, metadata, catatan verifikasi, tanda tangan, dan cap `TERVERIFIKASI`. Keduanya elemen dekoratif (`aria-hidden="true"`), diberi label contoh/ilustratif, dan bisa diedit langsung di `index.html`. Kedua kertas ini **sengaja tetap putih** walaupun mode gelap aktif — token warnanya di-override lokal di `.cv-sheet`.
 - **Contact**: Let's Connect, Subject field, WhatsApp, dan feedback jujur bahwa form hanya membuka aplikasi email.
-- **Footer**: blok brand + tagline, tiga kolom tautan (Navigasi / Jelajahi / Terhubung), baris bawah berisi copyright, catatan data ilustratif, dan tautan Back to top; tahun diisi otomatis. Tombol melayang back-to-top tetap ada dan otomatis tersembunyi saat footer masuk viewport supaya tidak menimpa tautan.
+- **Footer**: blok brand + tagline, tiga kolom tautan (Navigasi / Jelajahi / Terhubung), dan baris bawah berisi copyright saja; tahun diisi otomatis. Tautan "Back to top" dan catatan "Angka pada halaman ini adalah contoh ilustratif." sengaja dihapus. Tombol melayang back-to-top tetap ada dan otomatis tersembunyi saat footer masuk viewport supaya tidak menimpa tautan.
 
 ## Animasi
 

@@ -52,6 +52,7 @@ Aset lama scene 3D dollar (`vendor/three.min.js`, `assets/dollar-textures.js`, `
 - **Hero**: headline rules, CTA Explore My Portfolio + Download CV, availability indicator, lokasi, dan spreadsheet animasi.
 - **Animated Excel workspace**: tiga sheet ilustratif (Jurnal, Arus Kas, Berkas) berganti otomatis tiap 5,2 detik dengan transisi geser + baris yang mengetik ulang, formula aktif (Sheet 1 `=SUM(E2:E8)`, total `5.990.000`), chart + Monthly overview, KPI count-up, dan toast "Financial Report Updated Successfully". Tab bisa diklik untuk ganti manual dan timer di-reset. Semua angka diberi label **data ilustratif**.
 - **Workflow**: lima tahap aktif berurutan dengan indikator verifikasi dan "Process Completed".
+- **Trust strip**: enam nama institusi dari CV (RS Siloam Sriwijaya, Pemprov Sumsel, PLN, Pertamina, AdMedika, Prudential) tampil sebagai **wordmark teks + monogram netral**, bukan logo resmi yang diunduh. Aman untuk `file://`, tidak mengklaim dukungan/endorsement, dan label kecilnya menjelaskan bahwa itu sekadar nama dari CV.
 - **Operational Focus**: menggantikan scene 3D dollar. Berisi kartu alur kerja DMS → berkas klaim → arsip, semua dari CV, tanpa data rahasia.
 - **About Me**: foto asli dari CV dengan *fancy border-radius* asimetris (`30% 46% 38% 22% / 36% 28% 42% 34%`, sudut-sudut berbeda) + tiga blok (Professional Focus, Working Principles, Career Interest).
 - **Skills & Expertise**: 6 hard skills dan 8 soft skills dari CV, tanpa percentage atau level buatan.

@@ -297,12 +297,30 @@ section[id] { scroll-margin-top: 86px; }
   opacity: 0; animation: cellIn .4s ease forwards 1.9s;
 }
 
-/* ---------- Trust strip ---------- */
-.trust { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.trust-inner { display: flex; align-items: center; gap: 32px; min-height: 76px; }
-.trust-inner > .mono { color: var(--muted); font-size: .64rem; white-space: nowrap; }
-.trust-inner ul { display: flex; flex-wrap: wrap; gap: 12px 26px; }
-.trust-inner li { font-family: var(--display); font-size: 1.12rem; color: var(--ink-soft); }
+/* ---------- Trust strip / wordmark ---------- */
+.trust { padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.trust-inner { display: grid; grid-template-columns: 168px 1fr; align-items: center; gap: 32px; }
+.trust-label p { margin: 0; color: var(--muted); font-size: .64rem; white-space: nowrap; }
+.trust-label small {
+  display: block; margin-top: 5px; color: var(--muted);
+  font-family: var(--body); font-size: .58rem; letter-spacing: 0; text-transform: none;
+  opacity: .78;
+}
+.trust-inner ul { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
+.trust-inner li {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--display); font-size: 1.02rem; font-weight: 600;
+  letter-spacing: -.015em; color: var(--ink-soft); white-space: nowrap;
+  transition: color .2s ease;
+}
+.trust-mark {
+  display: grid; place-items: center; flex: 0 0 auto;
+  width: 28px; height: 28px; border: 1px solid var(--line-strong);
+  color: var(--accent); font-size: .55rem; line-height: 1; letter-spacing: .02em;
+  transition: border-color .2s ease, background-color .2s ease;
+}
+.trust-inner li:hover { color: var(--navy); }
+.trust-inner li:hover .trust-mark { border-color: var(--accent); background: var(--accent-soft); }
 
 /* ---------- Operational focus ---------- */
 .focus-section { padding: clamp(64px, 8vw, 100px) 0; background: var(--paper); }
@@ -777,6 +795,7 @@ body.no-scroll { overflow: hidden; }
   .hero-visual { max-width: 620px; }
   .section-head { grid-template-columns: 140px 1fr; }
   .workflow-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 26px; }
+  .trust-inner { grid-template-columns: 140px 1fr; gap: 24px; }
   .about-grid { grid-template-columns: .8fr 1.2fr; gap: 40px; }
   .focus-grid { grid-template-columns: 1fr; }
   .timeline-item { grid-template-columns: 150px 1fr; }
@@ -831,8 +850,11 @@ body.no-scroll { overflow: hidden; }
   .workflow-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 22px; }
   .workflow-steps li::after { display: none; }
 
-  .trust-inner { flex-wrap: wrap; gap: 12px 24px; padding: 18px 0; }
-  .trust-inner li { font-size: .95rem; }
+  .trust { padding: 18px 0; }
+  .trust-inner { grid-template-columns: 1fr; gap: 12px; }
+  .trust-inner ul { gap: 12px 20px; }
+  .trust-inner li { font-size: .92rem; gap: 8px; }
+  .trust-mark { width: 24px; height: 24px; font-size: .5rem; }
 
   .section-head { grid-template-columns: 1fr; gap: 12px; }
   .section { padding: 72px 0; }
@@ -873,6 +895,8 @@ body.no-scroll { overflow: hidden; }
   .excel-kpis div { font-size: .52rem; }
   .excel-toast { font-size: .48rem; }
   .workflow-steps { grid-template-columns: 1fr 1fr; }
+  .trust-inner ul { gap: 10px 16px; }
+  .trust-inner li { font-size: .86rem; }
   .tools-grid { grid-template-columns: 1fr; }
   .project-thumb { height: 130px; }
   .focus-card-head, .focus-trail li, .focus-note { padding-left: 16px; padding-right: 16px; }
